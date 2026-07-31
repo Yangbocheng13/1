@@ -1,0 +1,582 @@
+{
+  "protocol": "AA55 + float32 x/y/z mm + int16 phi_raw + uint8 action + checksum + 0D0A; normal phi_raw=round(phi_deg*10), sentinels use raw 5/8",
+  "calibration": "/home/nvidia/1/captures/plotter_plane_calibration_image_bottom_right.json",
+  "plotter_action_semantics": {
+    "0": "release/off",
+    "1": "suction/on",
+    "5": "start sentinel",
+    "8": "end sentinel"
+  },
+  "units": {
+    "x": "mm",
+    "y": "mm",
+    "z": "mm",
+    "phi": "degree"
+  },
+  "first_piece_target_center_mm": [
+    210.0,
+    400.0
+  ],
+  "world_offset_mm": [
+    0.0,
+    0.0
+  ],
+  "first_piece_target_send_mm": [
+    210.0,
+    400.0
+  ],
+  "lift_z_mm": 8.0,
+  "down_z_mm": 0.0,
+  "pieces": [
+    {
+      "id": 0,
+      "source_center_mm": [
+        184.9214,
+        325.0563
+      ],
+      "source_send_mm": [
+        184.9214,
+        325.0563
+      ],
+      "target_center_mm": [
+        210.0,
+        400.0
+      ],
+      "target_send_mm": [
+        210.0,
+        400.0
+      ],
+      "target_rotation_deg": 0.0
+    },
+    {
+      "id": 1,
+      "source_center_mm": [
+        184.7175,
+        275.3259
+      ],
+      "source_send_mm": [
+        184.7175,
+        275.3259
+      ],
+      "target_center_mm": [
+        231.56,
+        416.2875
+      ],
+      "target_send_mm": [
+        231.56,
+        416.2875
+      ],
+      "target_rotation_deg": -22.9374
+    },
+    {
+      "id": 2,
+      "source_center_mm": [
+        116.8191,
+        284.8945
+      ],
+      "source_send_mm": [
+        116.8191,
+        284.8945
+      ],
+      "target_center_mm": [
+        217.3808,
+        430.5835
+      ],
+      "target_send_mm": [
+        217.3808,
+        430.5835
+      ],
+      "target_rotation_deg": 70.3299
+    },
+    {
+      "id": 3,
+      "source_center_mm": [
+        149.5971,
+        249.4507
+      ],
+      "source_send_mm": [
+        149.5971,
+        249.4507
+      ],
+      "target_center_mm": [
+        205.6585,
+        441.6115
+      ],
+      "target_send_mm": [
+        205.6585,
+        441.6115
+      ],
+      "target_rotation_deg": 129.6387
+    }
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "label": "start sentinel",
+      "pose": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5
+      ],
+      "phi_raw": 5,
+      "hex": "AA 55 00 00 A0 40 00 00 A0 40 00 00 A0 40 05 00 05 AA 0D 0A"
+    },
+    {
+      "index": 1,
+      "label": "default origin with world offset",
+      "pose": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0D 0A"
+    },
+    {
+      "index": 2,
+      "label": "lift at origin with world offset",
+      "pose": [
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 00 00 00 00 00 00 00 00 00 00 00 41 00 00 00 41 0D 0A"
+    },
+    {
+      "index": 3,
+      "label": "piece 0 move above source center",
+      "pose": [
+        184.9214,
+        325.0563,
+        8.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 E4 EB 38 43 35 87 A2 43 00 00 00 41 00 00 00 2C 0D 0A"
+    },
+    {
+      "index": 4,
+      "label": "piece 0 descend to source center",
+      "pose": [
+        184.9214,
+        325.0563,
+        0.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 E4 EB 38 43 35 87 A2 43 00 00 00 00 00 00 00 EB 0D 0A"
+    },
+    {
+      "index": 5,
+      "label": "piece 0 suction on",
+      "pose": [
+        184.9214,
+        325.0563,
+        0.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 E4 EB 38 43 35 87 A2 43 00 00 00 00 00 00 01 EC 0D 0A"
+    },
+    {
+      "index": 6,
+      "label": "piece 0 lift with suction",
+      "pose": [
+        184.9214,
+        325.0563,
+        8.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 E4 EB 38 43 35 87 A2 43 00 00 00 41 00 00 01 2D 0D 0A"
+    },
+    {
+      "index": 7,
+      "label": "piece 0 move to target and rotate",
+      "pose": [
+        210.0,
+        400.0,
+        8.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 00 00 52 43 00 00 C8 43 00 00 00 41 00 00 01 E2 0D 0A"
+    },
+    {
+      "index": 8,
+      "label": "piece 0 descend at target angle",
+      "pose": [
+        210.0,
+        400.0,
+        0.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 00 00 52 43 00 00 C8 43 00 00 00 00 00 00 01 A1 0D 0A"
+    },
+    {
+      "index": 9,
+      "label": "piece 0 release at target angle",
+      "pose": [
+        210.0,
+        400.0,
+        0.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 00 00 52 43 00 00 C8 43 00 00 00 00 00 00 00 A0 0D 0A"
+    },
+    {
+      "index": 10,
+      "label": "piece 0 lift after release at target angle",
+      "pose": [
+        210.0,
+        400.0,
+        8.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 00 00 52 43 00 00 C8 43 00 00 00 41 00 00 00 E1 0D 0A"
+    },
+    {
+      "index": 11,
+      "label": "piece 1 move above source center",
+      "pose": [
+        184.7175,
+        275.3259,
+        8.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 AC B7 38 43 B5 A9 89 43 00 00 00 41 00 00 00 49 0D 0A"
+    },
+    {
+      "index": 12,
+      "label": "piece 1 descend to source center",
+      "pose": [
+        184.7175,
+        275.3259,
+        0.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 AC B7 38 43 B5 A9 89 43 00 00 00 00 00 00 00 08 0D 0A"
+    },
+    {
+      "index": 13,
+      "label": "piece 1 suction on",
+      "pose": [
+        184.7175,
+        275.3259,
+        0.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 AC B7 38 43 B5 A9 89 43 00 00 00 00 00 00 01 09 0D 0A"
+    },
+    {
+      "index": 14,
+      "label": "piece 1 lift with suction",
+      "pose": [
+        184.7175,
+        275.3259,
+        8.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 AC B7 38 43 B5 A9 89 43 00 00 00 41 00 00 01 4A 0D 0A"
+    },
+    {
+      "index": 15,
+      "label": "piece 1 move to target and rotate",
+      "pose": [
+        231.56,
+        416.2875,
+        8.0,
+        -22.9374,
+        1
+      ],
+      "phi_raw": -229,
+      "hex": "AA 55 5C 8F 67 43 CD 24 D0 43 00 00 00 41 1B FF 01 F5 0D 0A"
+    },
+    {
+      "index": 16,
+      "label": "piece 1 descend at target angle",
+      "pose": [
+        231.56,
+        416.2875,
+        0.0,
+        -22.9374,
+        1
+      ],
+      "phi_raw": -229,
+      "hex": "AA 55 5C 8F 67 43 CD 24 D0 43 00 00 00 00 1B FF 01 B4 0D 0A"
+    },
+    {
+      "index": 17,
+      "label": "piece 1 release at target angle",
+      "pose": [
+        231.56,
+        416.2875,
+        0.0,
+        -22.9374,
+        0
+      ],
+      "phi_raw": -229,
+      "hex": "AA 55 5C 8F 67 43 CD 24 D0 43 00 00 00 00 1B FF 00 B3 0D 0A"
+    },
+    {
+      "index": 18,
+      "label": "piece 1 lift after release at target angle",
+      "pose": [
+        231.56,
+        416.2875,
+        8.0,
+        -22.9374,
+        0
+      ],
+      "phi_raw": -229,
+      "hex": "AA 55 5C 8F 67 43 CD 24 D0 43 00 00 00 41 1B FF 00 F4 0D 0A"
+    },
+    {
+      "index": 19,
+      "label": "piece 2 move above source center",
+      "pose": [
+        116.8191,
+        284.8945,
+        8.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 65 A3 E9 42 7E 72 8E 43 00 00 00 41 00 00 00 35 0D 0A"
+    },
+    {
+      "index": 20,
+      "label": "piece 2 descend to source center",
+      "pose": [
+        116.8191,
+        284.8945,
+        0.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 65 A3 E9 42 7E 72 8E 43 00 00 00 00 00 00 00 F4 0D 0A"
+    },
+    {
+      "index": 21,
+      "label": "piece 2 suction on",
+      "pose": [
+        116.8191,
+        284.8945,
+        0.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 65 A3 E9 42 7E 72 8E 43 00 00 00 00 00 00 01 F5 0D 0A"
+    },
+    {
+      "index": 22,
+      "label": "piece 2 lift with suction",
+      "pose": [
+        116.8191,
+        284.8945,
+        8.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 65 A3 E9 42 7E 72 8E 43 00 00 00 41 00 00 01 36 0D 0A"
+    },
+    {
+      "index": 23,
+      "label": "piece 2 move to target and rotate",
+      "pose": [
+        217.3808,
+        430.5835,
+        8.0,
+        70.3299,
+        1
+      ],
+      "phi_raw": 703,
+      "hex": "AA 55 79 61 59 43 B0 4A D7 43 00 00 00 41 BF 02 01 8D 0D 0A"
+    },
+    {
+      "index": 24,
+      "label": "piece 2 descend at target angle",
+      "pose": [
+        217.3808,
+        430.5835,
+        0.0,
+        70.3299,
+        1
+      ],
+      "phi_raw": 703,
+      "hex": "AA 55 79 61 59 43 B0 4A D7 43 00 00 00 00 BF 02 01 4C 0D 0A"
+    },
+    {
+      "index": 25,
+      "label": "piece 2 release at target angle",
+      "pose": [
+        217.3808,
+        430.5835,
+        0.0,
+        70.3299,
+        0
+      ],
+      "phi_raw": 703,
+      "hex": "AA 55 79 61 59 43 B0 4A D7 43 00 00 00 00 BF 02 00 4B 0D 0A"
+    },
+    {
+      "index": 26,
+      "label": "piece 2 lift after release at target angle",
+      "pose": [
+        217.3808,
+        430.5835,
+        8.0,
+        70.3299,
+        0
+      ],
+      "phi_raw": 703,
+      "hex": "AA 55 79 61 59 43 B0 4A D7 43 00 00 00 41 BF 02 00 8C 0D 0A"
+    },
+    {
+      "index": 27,
+      "label": "piece 3 move above source center",
+      "pose": [
+        149.5971,
+        249.4507,
+        8.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 DA 98 15 43 5E 73 79 43 00 00 00 41 00 00 00 98 0D 0A"
+    },
+    {
+      "index": 28,
+      "label": "piece 3 descend to source center",
+      "pose": [
+        149.5971,
+        249.4507,
+        0.0,
+        0.0,
+        0
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 DA 98 15 43 5E 73 79 43 00 00 00 00 00 00 00 57 0D 0A"
+    },
+    {
+      "index": 29,
+      "label": "piece 3 suction on",
+      "pose": [
+        149.5971,
+        249.4507,
+        0.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 DA 98 15 43 5E 73 79 43 00 00 00 00 00 00 01 58 0D 0A"
+    },
+    {
+      "index": 30,
+      "label": "piece 3 lift with suction",
+      "pose": [
+        149.5971,
+        249.4507,
+        8.0,
+        0.0,
+        1
+      ],
+      "phi_raw": 0,
+      "hex": "AA 55 DA 98 15 43 5E 73 79 43 00 00 00 41 00 00 01 99 0D 0A"
+    },
+    {
+      "index": 31,
+      "label": "piece 3 move to target and rotate",
+      "pose": [
+        205.6585,
+        441.6115,
+        8.0,
+        129.6387,
+        1
+      ],
+      "phi_raw": 1296,
+      "hex": "AA 55 93 A8 4D 43 46 CE DC 43 00 00 00 41 10 05 01 55 0D 0A"
+    },
+    {
+      "index": 32,
+      "label": "piece 3 descend at target angle",
+      "pose": [
+        205.6585,
+        441.6115,
+        0.0,
+        129.6387,
+        1
+      ],
+      "phi_raw": 1296,
+      "hex": "AA 55 93 A8 4D 43 46 CE DC 43 00 00 00 00 10 05 01 14 0D 0A"
+    },
+    {
+      "index": 33,
+      "label": "piece 3 release at target angle",
+      "pose": [
+        205.6585,
+        441.6115,
+        0.0,
+        129.6387,
+        0
+      ],
+      "phi_raw": 1296,
+      "hex": "AA 55 93 A8 4D 43 46 CE DC 43 00 00 00 00 10 05 00 13 0D 0A"
+    },
+    {
+      "index": 34,
+      "label": "piece 3 lift after release at target angle",
+      "pose": [
+        205.6585,
+        441.6115,
+        8.0,
+        129.6387,
+        0
+      ],
+      "phi_raw": 1296,
+      "hex": "AA 55 93 A8 4D 43 46 CE DC 43 00 00 00 41 10 05 00 54 0D 0A"
+    },
+    {
+      "index": 35,
+      "label": "end sentinel",
+      "pose": [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8
+      ],
+      "phi_raw": 8,
+      "hex": "AA 55 00 00 00 41 00 00 00 41 00 00 00 41 08 00 08 D3 0D 0A"
+    }
+  ]
+}

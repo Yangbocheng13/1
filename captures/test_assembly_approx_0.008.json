@@ -1,0 +1,18 @@
+{
+  "found": false,
+  "solver": "puzzle_zip_scheme",
+  "reason": "no rectangle assembly found",
+  "step": -1,
+  "nodes": 403,
+  "elapsed_ms": 3239.8,
+  "image": "captures/test_assembly_approx_0.008.png",
+  "strict_limits": {
+    "min_fill": 0.88,
+    "min_width_cm": 0.0,
+    "min_height_cm": 0.0,
+    "max_width_cm": 0.0,
+    "max_height_cm": 0.0,
+    "overlap_tol_cm2": 0.3
+  },
+  "rejected_candidates": []
+}

@@ -1,0 +1,134 @@
+{
+  "found": true,
+  "solver": "puzzle_zip_scheme",
+  "step": 0,
+  "nodes": 178,
+  "elapsed_ms": 3787.5,
+  "image": "/home/nvidia/1/captures/assembly_ladder.png",
+  "target_rectangle_cm": {
+    "width": 7.0485,
+    "height": 4.2793,
+    "fill": 0.956344,
+    "overlap_area_cm2": 0.302032,
+    "corners": [
+      [
+        -1.6717,
+        -1.8234
+      ],
+      [
+        2.5841,
+        -2.2715
+      ],
+      [
+        3.3221,
+        4.7383
+      ],
+      [
+        -0.9338,
+        5.1863
+      ]
+    ]
+  },
+  "pieces": [
+    {
+      "id": 0,
+      "target_theta_deg": 0.0,
+      "target_translation_cm": [
+        0.0,
+        0.0
+      ],
+      "vertices_cm": [
+        [
+          -1.0762,
+          3.8333
+        ],
+        [
+          -1.5048,
+          -1.7381
+        ],
+        [
+          2.581,
+          -2.0952
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "target_theta_deg": -22.9374,
+      "target_translation_cm": [
+        2.2054,
+        1.8891
+      ],
+      "vertices_cm": [
+        [
+          3.3033,
+          4.5598
+        ],
+        [
+          1.259,
+          4.8975
+        ],
+        [
+          1.4776,
+          -0.6708
+        ],
+        [
+          2.5841,
+          -2.2715
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "target_theta_deg": 70.3299,
+      "target_translation_cm": [
+        0.7481,
+        2.712
+      ],
+      "vertices_cm": [
+        [
+          1.259,
+          4.8975
+        ],
+        [
+          0.5479,
+          5.0303
+        ],
+        [
+          -0.3177,
+          2.6089
+        ],
+        [
+          1.4631,
+          -0.3033
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "target_theta_deg": 129.6387,
+      "target_translation_cm": [
+        -0.359,
+        4.1681
+      ],
+      "vertices_cm": [
+        [
+          -1.0762,
+          3.8333
+        ],
+        [
+          -0.3189,
+          2.6056
+        ],
+        [
+          0.5479,
+          5.0303
+        ],
+        [
+          -0.8894,
+          5.1754
+        ]
+      ]
+    }
+  ]
+}

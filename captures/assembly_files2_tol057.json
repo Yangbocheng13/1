@@ -1,0 +1,28 @@
+{
+  "found": false,
+  "solver": "puzzle_zip_scheme",
+  "reason": "no strict rectangle assembly accepted",
+  "step": 2,
+  "nodes": 800,
+  "elapsed_ms": 5156.1,
+  "image": "captures/assembly_files2_tol057.png",
+  "strict_limits": {
+    "min_fill": 0.92,
+    "min_width_cm": 0.0,
+    "min_height_cm": 0.0,
+    "max_width_cm": 0.0,
+    "max_height_cm": 0.0,
+    "overlap_tol_cm2": 0.3
+  },
+  "rejected_candidates": [
+    {
+      "width_cm": 6.9453,
+      "height_cm": 4.1907,
+      "fill": 0.955871,
+      "overlap_area_cm2": 0.523454,
+      "reasons": [
+        "overlap 0.523454cm^2 above 0.300000cm^2"
+      ]
+    }
+  ]
+}

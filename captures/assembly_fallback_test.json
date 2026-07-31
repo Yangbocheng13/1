@@ -1,0 +1,19 @@
+{
+  "found": false,
+  "solver": "puzzle_zip_scheme",
+  "fallback_tried": true,
+  "reason": "no rectangle assembly found",
+  "step": -1,
+  "nodes": 775,
+  "elapsed_ms": 5078.9,
+  "image": "captures/assembly_fallback_test.png",
+  "strict_limits": {
+    "min_fill": 0.92,
+    "min_width_cm": 0.0,
+    "min_height_cm": 0.0,
+    "max_width_cm": 0.0,
+    "max_height_cm": 0.0,
+    "overlap_tol_cm2": 1.0
+  },
+  "rejected_candidates": []
+}
