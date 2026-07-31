@@ -79,6 +79,8 @@ def write_pieces(path: str, dets, px_per_cm: float, board_units: bool) -> None:
         "piece_count": len(pieces),
         "piece_count_ok": bool(len(pieces) <= 4),
         "detector": "puzzle_zip_scheme",
+        "metric_board_units": bool(board_units),
+        "px_per_cm": float(px_per_cm),
         "pieces": pieces,
     }
     Path(path).parent.mkdir(parents=True, exist_ok=True)

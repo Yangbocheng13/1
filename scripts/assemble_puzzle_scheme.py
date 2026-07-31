@@ -102,10 +102,12 @@ def within_limits(sol: Any, args: argparse.Namespace) -> tuple[bool, list[str]]:
     return not reasons, reasons
 
 
-def solution_to_json(sol: Any, step: int, nodes: int, elapsed_ms: float, image: str, solver_name: str, units_per_cm: float) -> dict[str, Any]:
+def solution_to_json(sol: Any, step: int, nodes: int, elapsed_ms: float, image: str, solver_name: str, geometry_source: str, units_per_cm: float) -> dict[str, Any]:
     return {
         "found": True,
         "solver": solver_name,
+        "geometry_source": geometry_source,
+        "solver_units_per_cm": round(float(units_per_cm), 6),
         "step": int(step),
         "nodes": int(nodes),
         "elapsed_ms": round(elapsed_ms, 1),
@@ -209,7 +211,7 @@ def main() -> int:
         return 1
 
     cv2.imwrite(args.image, render.draw_assembly(accepted, unit="mm"))
-    out = solution_to_json(accepted, step, nodes, elapsed_ms, args.image, used_solver, float(args.solver_units_per_cm))
+    out = solution_to_json(accepted, step, nodes, elapsed_ms, args.image, used_solver, args.geometry_source, float(args.solver_units_per_cm))
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"found": True, "out": args.out, "image": args.image, "elapsed_ms": out["elapsed_ms"]}, ensure_ascii=False, indent=2))
     return 0

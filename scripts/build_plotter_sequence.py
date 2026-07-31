@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import struct
 import subprocess
@@ -53,6 +54,12 @@ def pair(value: Any, label: str) -> tuple[float, float]:
     return float(value[0]), float(value[1])
 
 
+def points_array(value: Any, label: str) -> list[tuple[float, float]]:
+    if not isinstance(value, list) or len(value) < 3:
+        raise SystemExit(f"Bad {label}: {value!r}")
+    return [(float(p[0]), float(p[1])) for p in value]
+
+
 def polygon_center(points: Any, label: str) -> tuple[float, float]:
     if not isinstance(points, list) or not points:
         raise SystemExit(f"Bad {label}: {points!r}")
@@ -99,6 +106,64 @@ def pixel_to_world(calib: dict[str, Any], point: tuple[float, float]) -> tuple[f
     return x, y
 
 
+def angle_diff_deg(a: float, b: float) -> float:
+    return (a - b + 180.0) % 360.0 - 180.0
+
+
+def polygon_signed_area(points: list[tuple[float, float]]) -> float:
+    area = 0.0
+    for i, (x0, y0) in enumerate(points):
+        x1, y1 = points[(i + 1) % len(points)]
+        area += x0 * y1 - x1 * y0
+    return area * 0.5
+
+
+def rotate_order(points: list[tuple[float, float]], start: int) -> list[tuple[float, float]]:
+    return points[start:] + points[:start]
+
+
+def ordered_like(source: list[tuple[float, float]], target: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    if len(source) != len(target):
+        raise SystemExit(f"Cannot register polygons with different vertex counts: {len(source)} vs {len(target)}")
+    src = source
+    tgt = target
+    if polygon_signed_area(src) * polygon_signed_area(tgt) < 0:
+        tgt = list(reversed(tgt))
+    src_edges = [math.atan2(src[(i + 1) % len(src)][1] - src[i][1], src[(i + 1) % len(src)][0] - src[i][0]) for i in range(len(src))]
+    best: list[tuple[float, float]] | None = None
+    best_score = float("inf")
+    for shift in range(len(tgt)):
+        cand = rotate_order(tgt, shift)
+        cand_edges = [math.atan2(cand[(i + 1) % len(cand)][1] - cand[i][1], cand[(i + 1) % len(cand)][0] - cand[i][0]) for i in range(len(cand))]
+        diffs = [angle_diff_deg(math.degrees(cand_edges[i]), math.degrees(src_edges[i])) for i in range(len(src))]
+        mean = sum(diffs) / len(diffs)
+        score = sum((d - mean) ** 2 for d in diffs)
+        if score < best_score:
+            best_score = score
+            best = cand
+    if best is None:
+        raise SystemExit("Failed to order target polygon vertices")
+    return best
+
+
+def rigid_transform_pose(source: list[tuple[float, float]], target: list[tuple[float, float]]) -> tuple[tuple[float, float], float]:
+    src = source
+    tgt = ordered_like(src, target)
+    src_centroid = polygon_centroid(src, "source world polygon")
+    tgt_centroid = polygon_centroid(tgt, "target world polygon")
+    num = 0.0
+    den = 0.0
+    for (sx, sy), (tx, ty) in zip(src, tgt, strict=True):
+        ax = sx - src_centroid[0]
+        ay = sy - src_centroid[1]
+        bx = tx - tgt_centroid[0]
+        by = ty - tgt_centroid[1]
+        num += ax * by - ay * bx
+        den += ax * bx + ay * by
+    theta = math.degrees(math.atan2(num, den))
+    return tgt_centroid, theta
+
+
 def load_source_centers(pieces_data: dict[str, Any], calib: dict[str, Any]) -> dict[int, tuple[float, float]]:
     out: dict[int, tuple[float, float]] = {}
     for fallback_id, piece in enumerate(pieces_data.get("pieces", [])):
@@ -118,13 +183,59 @@ def load_source_centers(pieces_data: dict[str, Any], calib: dict[str, Any]) -> d
     return out
 
 
+def load_source_polygons_world(pieces_data: dict[str, Any], calib: dict[str, Any]) -> dict[int, list[tuple[float, float]]]:
+    out: dict[int, list[tuple[float, float]]] = {}
+    for fallback_id, piece in enumerate(pieces_data.get("pieces", [])):
+        piece_id = int(piece.get("id", piece.get("index", fallback_id)))
+        if "vertices_img" in piece:
+            out[piece_id] = [pixel_to_world(calib, pt) for pt in points_array(piece["vertices_img"], f"vertices_img for piece {piece_id}")]
+        elif "vertices_cm" in piece:
+            pts_cm = points_array(piece["vertices_cm"], f"vertices_cm for piece {piece_id}")
+            out[piece_id] = [(x * 10.0, y * 10.0) for x, y in pts_cm]
+    if len(out) != 4:
+        raise SystemExit(f"Expected 4 source world polygons, got {len(out)}")
+    return out
+
+
+def load_source_centers_img(pieces_data: dict[str, Any]) -> dict[int, tuple[float, float]]:
+    out: dict[int, tuple[float, float]] = {}
+    for fallback_id, piece in enumerate(pieces_data.get("pieces", [])):
+        piece_id = int(piece.get("id", piece.get("index", fallback_id)))
+        if "vertices_img" in piece:
+            out[piece_id] = polygon_centroid(piece["vertices_img"], f"vertices_img for piece {piece_id}")
+        elif "center_px" in piece:
+            out[piece_id] = pair(piece["center_px"], f"center_px for piece {piece_id}")
+    if len(out) != 4:
+        raise SystemExit(f"Expected 4 source image centers, got {len(out)}")
+    return out
+
+
+def target_polygon_world(
+    piece: dict[str, Any],
+    pieces_metric: bool,
+    calib: dict[str, Any],
+    origin_img: tuple[float, float],
+    origin_cm: tuple[float, float],
+    px_per_cm: float,
+) -> list[tuple[float, float]]:
+    pts_cm = points_array(piece.get("vertices_cm"), f"target vertices_cm for piece {piece.get('id')}")
+    if pieces_metric:
+        return [(x * 10.0, y * 10.0) for x, y in pts_cm]
+    out: list[tuple[float, float]] = []
+    for x_cm, y_cm in pts_cm:
+        px = origin_img[0] + (x_cm - origin_cm[0]) * px_per_cm
+        py = origin_img[1] + (y_cm - origin_cm[1]) * px_per_cm
+        out.append(pixel_to_world(calib, (px, py)))
+    return out
+
+
 def target_center_cm(piece: dict[str, Any]) -> tuple[float, float]:
+    if "target_translation_cm" in piece:
+        return pair(piece["target_translation_cm"], f"target_translation_cm for piece {piece.get('id')}")
     if "target_center_cm" in piece:
         return pair(piece["target_center_cm"], f"target_center_cm for piece {piece.get('id')}")
     if "vertices_cm" in piece:
-        return polygon_center(piece["vertices_cm"], f"target vertices_cm for piece {piece.get('id')}")
-    if "target_translation_cm" in piece:
-        return pair(piece["target_translation_cm"], f"target_translation_cm for piece {piece.get('id')}")
+        return polygon_centroid(piece["vertices_cm"], f"target vertices_cm for piece {piece.get('id')}")
     raise SystemExit(f"Assembly piece {piece.get('id')} has no target center information")
 
 
@@ -168,6 +279,8 @@ def build_sequence(args: argparse.Namespace) -> dict[str, Any]:
         raise SystemExit(f"Assembly not found in {args.assembly}")
 
     source_centers_mm = load_source_centers(pieces_data, calib)
+    source_polygons_world = load_source_polygons_world(pieces_data, calib)
+    source_centers_img = load_source_centers_img(pieces_data)
     source_centers_cm = {piece_id: (xy[0] / 10.0, xy[1] / 10.0) for piece_id, xy in source_centers_mm.items()}
     assembly_pieces = sorted(assembly_data.get("pieces", []), key=lambda p: int(p.get("id", 0)))
     if len(assembly_pieces) != 4:
@@ -179,8 +292,24 @@ def build_sequence(args: argparse.Namespace) -> dict[str, Any]:
         for piece in assembly_pieces
     }
     target_origin_cm = target_centers_cm[first_id]
+    target_origin_img = source_centers_img[first_id]
+    pieces_metric = bool(pieces_data.get("metric_board_units", True))
+    use_calibrated_target_delta = assembly_data.get("geometry_source") == "vertices_img" or not pieces_metric
     first_target_x_mm, first_target_y_mm = float(args.first_target_mm[0]), float(args.first_target_mm[1])
     world_offset_mm = (float(args.world_offset_mm[0]), float(args.world_offset_mm[1]))
+
+    target_polygons_world = {
+        int(piece.get("id", 0)): target_polygon_world(
+            piece,
+            pieces_metric,
+            calib,
+            target_origin_img,
+            target_origin_cm,
+            float(pieces_data.get("px_per_cm", assembly_data.get("solver_units_per_cm", 70.0))),
+        )
+        for piece in assembly_pieces
+    }
+    first_target_world_centroid = polygon_centroid(target_polygons_world[first_id], f"target world polygon for piece {first_id}")
 
     frames: list[dict[str, Any]] = []
     add_frame(frames, "start sentinel", 5.0, 5.0, 5.0, 5.0, 5, phi_raw=5)
@@ -193,9 +322,14 @@ def build_sequence(args: argparse.Namespace) -> dict[str, Any]:
         src_mm = source_centers_mm[piece_id]
         dst_cm = target_centers_cm[piece_id]
         src_x_mm, src_y_mm = src_mm
-        dst_x_mm = first_target_x_mm + (dst_cm[0] - target_origin_cm[0]) * 10.0
-        dst_y_mm = first_target_y_mm + (dst_cm[1] - target_origin_cm[1]) * 10.0
-        phi = float(piece.get("target_theta_deg", piece.get("theta_deg", 0.0)))
+        if use_calibrated_target_delta or "vertices_cm" in piece:
+            target_center_world, phi = rigid_transform_pose(source_polygons_world[piece_id], target_polygons_world[piece_id])
+            dst_x_mm = first_target_x_mm + (target_center_world[0] - first_target_world_centroid[0])
+            dst_y_mm = first_target_y_mm + (target_center_world[1] - first_target_world_centroid[1])
+        else:
+            dst_x_mm = first_target_x_mm + (dst_cm[0] - target_origin_cm[0]) * 10.0
+            dst_y_mm = first_target_y_mm + (dst_cm[1] - target_origin_cm[1]) * 10.0
+            phi = float(piece.get("target_theta_deg", piece.get("theta_deg", 0.0)))
 
         add_motion_frame(frames, f"piece {piece_id} move above source center", src_x_mm, src_y_mm, args.lift_z_mm, 0.0, 0, world_offset_mm)
         add_motion_frame(frames, f"piece {piece_id} descend to source center", src_x_mm, src_y_mm, args.down_z_mm, 0.0, 0, world_offset_mm)
@@ -217,6 +351,7 @@ def build_sequence(args: argparse.Namespace) -> dict[str, Any]:
             }
         )
 
+    add_motion_frame(frames, "return to origin before end sentinel", 0.0, 0.0, 0.0, 0.0, 0, world_offset_mm)
     add_frame(frames, "end sentinel", 8.0, 8.0, 8.0, 8.0, 8, phi_raw=8)
 
     return {
